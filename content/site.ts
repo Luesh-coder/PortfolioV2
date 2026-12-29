@@ -75,19 +75,13 @@ export const site = {
         code: 'https://github.com/Luesh-coder/Lithium-Battery-ML-Project',
       },
       {
-        index: '05', status: 'in progress', name: 'Champions League Predictor',
-        description: "Predicts UEFA Champions League results from about 122,000 matches since 1992, most of them from the clubs' domestic leagues. It averages two XGBoost models with a Dixon-Coles goal model, and picked the right result (win, draw or loss) in 60% of 189 held-out main-stage matches.",
-        tags: ['python', 'xgboost', 'sports data'],
-        code: 'https://github.com/Luesh-coder/UCLPrediction',
-      },
-      {
-        index: '06', status: 'Mar – May 2026', name: 'Recipe Generation with QLoRA',
+        index: '05', status: 'Mar – May 2026', name: 'Recipe Generation with QLoRA',
         description: "Fine-tunes Google's Gemma 2B to write recipes from a list of ingredients. On a team of four, I built the evaluation side: the data split, the baselines, the ROUGE scoring and the first ablation harness. The best model scored 0.320 ROUGE-L, against 0.214 for Gemma without fine-tuning.",
         tags: ['pytorch', 'hugging face', 'qlora', 'slurm'],
         code: 'https://github.com/TakiTyler/DeepLearningProject',
       },
       {
-        index: '07', status: 'Spring 2025', name: 'TravelingGenie',
+        index: '06', status: 'Spring 2025', name: 'TravelingGenie',
         description: "A trip planner that turns a group's preferences into day-by-day itineraries with Gemini, built by a team of seven. I wrote REST endpoints for user profiles and itineraries, and moved the API's data layer to Mongoose models.",
         tags: ['node.js', 'express', 'mongodb', 'react'],
         code: 'https://github.com/jermachong/COP4331_LP',
