@@ -2,40 +2,25 @@
 
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
 import { site } from '@/content/site';
+import { composed, MAX, REQUIRED, subjectFor, validate, type Errors, type Message, type Required } from '@/lib/contact';
 import { requestBurst } from '@/lib/ink/burst-event';
 import { ArrowIcon } from '../Credit';
 
-// Set NEXT_PUBLIC_WEB3FORMS_KEY in .env.local (see .env.example). Without it the form explains it can't send
-// and offers the address instead; it never claims a message was sent unless Web3Forms confirms it.
-const WEB3FORMS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_KEY ?? '';
+// Posts to app/api/contact, which sends the email. It never claims a message was sent unless that route confirms it;
+// otherwise it says why and offers the address instead.
 const DRAFT_KEY = 'cordyceps-mail-draft';
 
-type Values = { name: string; email: string; subject: string; message: string };
-type Required = 'name' | 'email' | 'message';
-type Errors = Partial<Record<Required, string>>;
 type Phase = 'idle' | 'sending' | 'sent' | 'failed';
 
-const EMPTY: Values = { name: '', email: '', subject: '', message: '' };
-const REQUIRED: Required[] = ['name', 'email', 'message'];
-
-function validate(v: Values): Errors {
-  const errs: Errors = {};
-  if (!v.name) errs.name = 'Add your name';
-  if (!v.email) errs.email = 'Add an email I can reply to';
-  else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)) errs.email = "That email doesn't look right";
-  if (!v.message) errs.message = 'Write a message';
-  return errs;
-}
-const subjectFor = (v: Values) => v.subject || `Portfolio message from ${v.name}`;
-const composed = (v: Values) => `${v.message}\n\n— ${v.name} (${v.email})`;
+const EMPTY: Message = { name: '', email: '', subject: '', message: '' };
 
 export function ContactForm() {
-  const [values, setValues] = useState<Values>(EMPTY);
+  const [values, setValues] = useState<Message>(EMPTY);
   const [errors, setErrors] = useState<Errors>({});
   const [phase, setPhase] = useState<Phase>('idle');
   const [reason, setReason] = useState('');
   const [copyNote, setCopyNote] = useState('');
-  const [last, setLast] = useState<Values | null>(null);
+  const [last, setLast] = useState<Message | null>(null);
   const [sentHeight, setSentHeight] = useState(0);
   const [bot, setBot] = useState(false);
 
@@ -47,7 +32,7 @@ export function ContactForm() {
   // restore an unsent draft
   useEffect(() => {
     try {
-      const d = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null') as Partial<Values> | null;
+      const d = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null') as Partial<Message> | null;
       if (d) setValues(v => ({ ...v, ...d }));
     } catch { /* storage unavailable */ }
   }, []);
@@ -55,14 +40,14 @@ export function ContactForm() {
   useEffect(() => { if (phase === 'sent') sentRef.current?.focus({ preventScroll: true }); }, [phase]);
 
   function onChange(e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) {
-    const key = e.target.name as keyof Values;
+    const key = e.target.name as keyof Message;
     const next = { ...values, [key]: e.target.value };
     setValues(next);
     if (key in errors) setErrors(({ [key as Required]: _, ...rest }) => rest);
     try { localStorage.setItem(DRAFT_KEY, JSON.stringify(next)); } catch { /* storage unavailable */ }
   }
 
-  function fail(why: string, v: Values) { setReason(why); setLast(v); setCopyNote(''); setPhase('failed'); }
+  function fail(why: string, v: Message) { setReason(why); setLast(v); setCopyNote(''); setPhase('failed'); }
 
   function celebrate(btn: DOMRect) { // a sent message sets off a volley beside the form
     const body = formRef.current?.closest('.body')?.getBoundingClientRect();
@@ -78,32 +63,28 @@ export function ContactForm() {
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (bot) return; // a bot filled the hidden box
-    const v: Values = { name: values.name.trim(), email: values.email.trim(), subject: values.subject.trim(), message: values.message.trim() };
+    const v: Message = { name: values.name.trim(), email: values.email.trim(), subject: values.subject.trim(), message: values.message.trim() };
     const errs = validate(v);
     setErrors(errs);
     const first = REQUIRED.find(k => errs[k]);
     if (first) { inputs.current[first]?.focus(); return; }
-    if (!WEB3FORMS_KEY) { fail("Messages can't be sent from this page yet.", v); return; }
 
     setPhase('sending');
     try {
-      const res = await fetch('https://api.web3forms.com/submit', {
+      const res = await fetch('/api/contact', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          access_key: WEB3FORMS_KEY, from_name: `${site.name} — portfolio`, subject: subjectFor(v),
-          name: v.name, email: v.email, replyto: v.email, message: v.message, botcheck: false,
-        }),
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(v),
       });
-      const data = (await res.json().catch(() => ({}))) as { success?: boolean };
-      if (res.ok && data.success) {
+      const data = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
+      if (res.ok && data.ok) {
         const btn = sendRef.current?.getBoundingClientRect();
         setSentHeight(formRef.current?.offsetHeight ?? 0); // keep the page height so nothing below shifts
         setLast(v);
         setPhase('sent');
         try { localStorage.removeItem(DRAFT_KEY); } catch { /* storage unavailable */ }
         if (btn) celebrate(btn);
-      } else fail('The mail service turned the message down.', v);
+      } else fail(data.error ?? 'The mail service turned the message down.', v);
     } catch {
       fail("The mail service couldn't be reached from here.", v);
     }
@@ -138,7 +119,7 @@ export function ContactForm() {
         </div>
         <div className="field">
           <label className="credit-role" htmlFor="f-subject">Subject <span className="opt">(optional)</span></label>
-          <input id="f-subject" name="subject" value={values.subject} onChange={onChange} />
+          <input id="f-subject" name="subject" maxLength={MAX.subject} value={values.subject} onChange={onChange} />
         </div>
         <div className={`field${errors.message ? ' bad' : ''}`}>
           <label className="credit-role" htmlFor="f-message">Message</label>

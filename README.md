@@ -24,16 +24,21 @@ npm start
 
 ## Make the contact form send
 
-The contact form sends through [Web3Forms](https://web3forms.com) (free).
+The contact form posts to `app/api/contact/route.ts`, which emails you through [Resend](https://resend.com).
 
-1. Go to web3forms.com, enter `luciovillena7@gmail.com`, and they email you an access key.
-2. Copy `.env.example` to `.env.local` and paste the key:
+1. Sign up at resend.com **with `luciovillena7@gmail.com`**. Until you verify a domain, Resend only delivers to the address the account is registered with.
+2. Create a key at [resend.com/api-keys](https://resend.com/api-keys) ("Sending access" is enough).
+3. Copy `.env.example` to `.env.local` and paste the key:
    ```
-   NEXT_PUBLIC_WEB3FORMS_KEY=your-key-here
+   RESEND_API_KEY=re_...
    ```
-3. Restart `npm run dev`. On your host (Vercel, Netlify…), add the same variable in the project's environment settings.
+4. Restart `npm run dev` and send yourself a message. On your host (Vercel, Netlify…), add the same variable in the project's environment settings and redeploy.
 
-Without a key, or if the service can't be reached, the form says the message was **not** sent and offers your address, a pre-filled email link and Copy buttons. It only shows "Message received" when Web3Forms confirms the send. Visitors' unsent drafts are kept in their browser.
+The key is secret: keep it in `.env.local` and never give it a `NEXT_PUBLIC_` name, which would put it in the browser.
+
+**Your own sender address.** Messages come from `onboarding@resend.dev`, Resend's test address. To send from your domain, verify it at [resend.com/domains](https://resend.com/domains) and set `CONTACT_FROM="Portfolio <contact@your-domain.com>"`. Replying to a message always goes to the visitor. Messages are sent to `email` in `content/site.ts`.
+
+Without a key, or if Resend refuses a message or can't be reached, the form says it was **not** sent and offers your address, a pre-filled email link and Copy buttons; the reason is in the server log. It only shows "Message received" once Resend accepts the message. Visitors' unsent drafts are kept in their browser. The same rules run in the form and on the server (`lib/contact.ts`), a hidden box catches simple bots, and each visitor can send five messages in ten minutes.
 
 ## Edit the content
 
@@ -45,6 +50,7 @@ Everything the site says is in **`content/site.ts`**: hero credits, about text, 
 app/
   layout.tsx          fonts (next/font/local), metadata, the pre-paint boot script (theme + reveal)
   page.tsx            the page: ink layers, nav, hero, five chapters, footer
+  api/contact/        the route that emails contact form messages through Resend
   fonts/              bundled woff2 files (Arimo, Barlow, JetBrains Mono; SIL OFL, see LICENSES.txt)
 components/
   InkLayers.tsx       the fixed sky, canvases and texture; starts the engine; the ink filters for type
@@ -53,6 +59,7 @@ components/
   Hero.tsx, Footer.tsx, Chapter.tsx, Credit.tsx
   sections/           About, Projects, Stack, CareerPath, Contact (+ ContactForm client component)
 content/site.ts       all copy and data
+lib/contact.ts        the contact form's rules, shared by the form and the route
 lib/ink/
   engine.ts           layout, scroll timeline, shells, drops, input (see the header comment)
   renderer.ts         the WebGL shaders: the burst and the flood
@@ -82,7 +89,7 @@ styles/               tokens, base type, layers, sections, contact form
 
 ## Deploy
 
-Any Next.js host works. On Vercel: import the repo, add `NEXT_PUBLIC_WEB3FORMS_KEY`, deploy. The page is fully static (`○ /` in the build output).
+Any Next.js host works. On Vercel: import the repo, add `RESEND_API_KEY`, deploy. The page itself is static (`○ /` in the build output); only the contact form's `/api/contact` runs on the server, so a static-only host won't send messages.
 
 ## Notes
 
