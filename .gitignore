@@ -16,6 +16,3 @@ next-env.d.ts
 npm-debug.log*
 .vercel
 
-# large reference media (kept locally, not in git)
-/LastOfUsOpening.mp4
-/reference/*.mp4
