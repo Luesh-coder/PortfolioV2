@@ -35,8 +35,7 @@ export const site = {
     label: 'About',
     title: 'Who I am',
     paragraphs: [
-      "I'm a computer engineering graduate student at UCF, focused on machine learning. My path runs from embedded systems to ML systems work, with time spent on the other side of the model too — evaluating, comparing and red-teaming AI systems as a data annotation contractor.",
-      'I like building things that learn, and tools that make what they learn easier to see.',
+      "I'm a computer engineering graduate student at UCF, focused on machine learning. My path runs from embedded systems to ML systems work, with time spent on building applications, web front ends, and back ends. I enjoy building things that work end-to-end, and I like to understand how the pieces fit together.",
     ],
     credits: [
       { role: 'Role', name: 'MS Computer Engineering, UCF' },
@@ -131,7 +130,7 @@ export const site = {
   contact: {
     label: 'Email me',
     title: 'Send me a message',
-    intro: 'Write to me directly — about a role, a research idea, or a match prediction you think my model gets wrong. It goes to my personal inbox, and I read everything.',
+    intro: 'Write to me directly — about a role, a research idea, or a coffee chat. It goes to my personal inbox, and I read everything.',
   },
 
   footer: { role: 'Designed & built by', year: '2026' },
