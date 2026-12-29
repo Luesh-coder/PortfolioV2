@@ -51,7 +51,7 @@ app/
   layout.tsx          fonts (next/font/local), metadata, the pre-paint boot script (theme + reveal)
   page.tsx            the page: ink layers, nav, hero, five chapters, footer
   api/contact/        the route that emails contact form messages through Resend
-  fonts/              bundled woff2 files (Arimo, Barlow, JetBrains Mono; SIL OFL, see LICENSES.txt)
+  fonts/              bundled woff2 files (Arimo, Fragment Mono; SIL OFL, see LICENSES.txt)
 components/
   InkLayers.tsx       the fixed sky, canvases and texture; starts the engine; the ink filters for type
   Arena.tsx           the ribbed arena rim in the hero (SVG, generated at build time)
@@ -85,7 +85,7 @@ styles/               tokens, base type, layers, sections, contact form
 
 **Themes.** The pale arena is the default and Nightmode is a true inversion (white ink on black). To make Nightmode the default, change `==='dark'` to `!=='light'` in the boot script in `app/layout.tsx`.
 
-**Type** is Helvetica Neue Bold (Arimo, a Helvetica-metric face, wherever Helvetica isn't installed, e.g. Windows) for credits, Barlow for prose, and JetBrains Mono for meta. Credits land as blots that draw themselves in to the letterforms (SVG filters in `InkLayers.tsx`, keyframes in `base.css`). Type and greys come from the Cordyceps design system artifact, which still describes the earlier slime-mold look.
+**Type** follows acnestudios.com: Helvetica Now (Medium for credits, Regular for prose) and Helvetica Monospaced for meta. Those are commercial Monotype fonts and aren't bundled, so visitors see Helvetica Neue on Apple devices, Arimo (a Helvetica-metric face) elsewhere, and Fragment Mono for meta. With a web license, load the files in `app/layout.tsx` and put them first in the stacks in `styles/tokens.css`. Credits land as blots that draw themselves in to the letterforms (SVG filters in `InkLayers.tsx`, keyframes in `base.css`). The greys come from the Cordyceps design system artifact, which still describes the earlier slime-mold look.
 
 ## Deploy
 

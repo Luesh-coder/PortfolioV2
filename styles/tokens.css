@@ -24,11 +24,15 @@
   --plate-gap: #0e0e0e;
   --lamp: #ffffff;
 
-  /* type: Helvetica credits (Arimo where Helvetica isn't installed), Barlow prose, JetBrains Mono meta.
-     --font-arimo / --font-barlow / --font-jetbrains come from next/font in app/layout.tsx */
-  --font-credit: "Helvetica Neue", Helvetica, var(--font-arimo), Arial, sans-serif;
-  --font-caption: var(--font-barlow), "DIN Next", Bahnschrift, system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, Menlo, Consolas, monospace;
+  /* type, after acnestudios.com: Helvetica Now Text for names and prose, Helvetica Now Micro for the small caps labels,
+     Helvetica Monospaced for meta. Each falls back to the system's Helvetica Neue, then to the bundled stand-ins:
+     --font-arimo / --font-fragment-mono come from next/font in app/layout.tsx.
+     (No plain "Helvetica": Windows answers it with Arial, which has no Medium.) */
+  --font-caption: "Helvetica Now Text", "Helvetica Neue", var(--font-arimo), Arial, sans-serif;
+  --font-credit: var(--font-caption);
+  --font-label: "Helvetica Now Micro", var(--font-caption);
+  --font-mono: "Helvetica Monospaced Pro", var(--font-fragment-mono), ui-monospace, Menlo, Consolas, monospace;
+  --weight-credit: 500;  /* Medium, the heaviest cut they use */
 
   --haze-op: 0.30;
   --grain-op: 0.10;

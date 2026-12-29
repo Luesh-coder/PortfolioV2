@@ -7,7 +7,7 @@ body {
   font-family: var(--font-caption);
   font-size: 17px;
   line-height: 1.6;
-  font-weight: 500;
+  font-weight: 400;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
@@ -18,11 +18,11 @@ p { margin: 0; }
 /* ---- credits typography ---- */
 .credit { display: flex; flex-direction: column; gap: 3px; }
 .credit-role {
-  font-family: var(--font-credit); font-weight: 700; font-size: 11px; line-height: 1.2;
-  letter-spacing: 0.02em; text-transform: uppercase; color: var(--bone); opacity: 0.82;
+  font-family: var(--font-label); font-weight: var(--weight-credit); font-size: 11px; line-height: 1.2;
+  letter-spacing: 0.025em; text-transform: uppercase; color: var(--bone); opacity: 0.82;
 }
 .credit-name {
-  font-family: var(--font-credit); font-weight: 700; text-transform: uppercase;
+  font-family: var(--font-credit); font-weight: var(--weight-credit); text-transform: uppercase;
   letter-spacing: -0.005em; line-height: 1; color: var(--bone); margin: 0;
 }
 .xl { font-size: clamp(44px, 7vw, 92px); line-height: 0.94; letter-spacing: -0.015em; }

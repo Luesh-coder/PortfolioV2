@@ -8,29 +8,21 @@ import '@/styles/layers.css';
 import '@/styles/sections.css';
 import '@/styles/contact.css';
 
-// Fonts are bundled in app/fonts (latin subsets, SIL OFL — see app/fonts/LICENSES.txt).
-// Credits use the system's Helvetica Neue where present and Arimo (a Helvetica-metric face) everywhere else.
+// The type follows acnestudios.com: Helvetica Now (Text Regular, Micro Medium) and Helvetica Monospaced.
+// Those are commercial Monotype fonts, so they aren't bundled; the stacks in styles/tokens.css ask for them first,
+// then the system's Helvetica Neue, then these open stand-ins (latin subsets, SIL OFL, see app/fonts/LICENSES.txt).
 const arimo = localFont({
   src: [
     { path: './fonts/arimo-latin-400-normal.woff2', weight: '400', style: 'normal' },
-    { path: './fonts/arimo-latin-700-normal.woff2', weight: '700', style: 'normal' },
+    { path: './fonts/arimo-latin-500-normal.woff2', weight: '500', style: 'normal' },
   ],
   variable: '--font-arimo',
   display: 'swap',
 });
-const barlow = localFont({
-  src: [
-    { path: './fonts/barlow-latin-400-normal.woff2', weight: '400', style: 'normal' },
-    { path: './fonts/barlow-latin-500-normal.woff2', weight: '500', style: 'normal' },
-    { path: './fonts/barlow-latin-600-normal.woff2', weight: '600', style: 'normal' },
-  ],
-  variable: '--font-barlow',
-  display: 'swap',
-});
-const jetbrains = localFont({
-  src: './fonts/jetbrains-mono-latin-400-normal.woff2',
+const fragmentMono = localFont({
+  src: './fonts/fragment-mono-latin-400-normal.woff2',
   weight: '400',
-  variable: '--font-jetbrains',
+  variable: '--font-fragment-mono',
   display: 'swap',
 });
 
@@ -50,7 +42,7 @@ const bootScript = `(function(){var d=document.documentElement;try{if(localStora
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`${arimo.variable} ${barlow.variable} ${jetbrains.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${arimo.variable} ${fragmentMono.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />
       </head>
