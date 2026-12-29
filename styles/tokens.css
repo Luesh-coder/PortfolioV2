@@ -1,5 +1,41 @@
-/* Cordyceps design tokens. Infected (dark) is the default; Daylight is a true inversion. */
+/* Design tokens. The arena (pale sky, black ink) is the default; Nightmode is a true inversion.
+   The greys are the Cordyceps design system's Daylight and Infected ramps; the sky and plate tokens draw on them. */
 :root {
+  --void: #e6e6e3;
+  --ash-900: #f0f0ee;
+  --ash-800: #e6e6e3;
+  --ash-600: #a3a3a0;
+  --ash-400: #4b4b48;
+  --bone: #161616;
+  --text: #2c2c2a;
+  --hypha: #050505;      /* the ink */
+  --paper: #e6e6e3;      /* bursts inside the flood */
+  --focus: #000000;
+  --flood-ink: #f0f0ee;  /* type on the flood */
+  --rgb: 5, 5, 5;        /* the ink as r,g,b for canvas gradients */
+
+  --sky-high: #a9a9a6;
+  --sky-top: #a3a3a0;    /* what the page burns out into behind the nav */
+  --sky-mid: #cfcfcb;
+  --sky-low: #ecece9;
+  --plate-hi: #f0f0ee;
+  --plate-mid: #a3a3a0;
+  --plate-lo: #5f5f5c;
+  --plate-gap: #0e0e0e;
+  --lamp: #ffffff;
+
+  /* type: Helvetica credits (Arimo where Helvetica isn't installed), Barlow prose, JetBrains Mono meta.
+     --font-arimo / --font-barlow / --font-jetbrains come from next/font in app/layout.tsx */
+  --font-credit: "Helvetica Neue", Helvetica, var(--font-arimo), Arial, sans-serif;
+  --font-caption: var(--font-barlow), "DIN Next", Bahnschrift, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, Menlo, Consolas, monospace;
+
+  --haze-op: 0.30;
+  --grain-op: 0.10;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
   --void: #050505;
   --ash-900: #0e0e0e;
   --ash-800: #161616;
@@ -8,42 +44,22 @@
   --bone: #d9d9d6;
   --text: #bdbdb9;
   --hypha: #ffffff;
-  --hypha-dim: #5a5a5a;
+  --paper: #050505;
   --focus: #ffffff;
-  --clearing: rgba(5, 5, 5, 0.86);
   --flood-ink: #0a0a0a;
-  --rgb: 255, 255, 255; /* growth color as r,g,b for canvas gradients */
+  --rgb: 255, 255, 255;
 
-  /* type: Helvetica credits (Arimo where Helvetica isn't installed), Barlow prose, JetBrains Mono meta.
-     --font-arimo / --font-barlow / --font-jetbrains come from next/font in app/layout.tsx */
-  --font-credit: "Helvetica Neue", Helvetica, var(--font-arimo), Arial, sans-serif;
-  --font-caption: var(--font-barlow), "DIN Next", Bahnschrift, system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, Menlo, Consolas, monospace;
+  --sky-high: #050505;
+  --sky-top: #050505;
+  --sky-mid: #0b0b0b;
+  --sky-low: #1c1c1b;
+  --plate-hi: #5a5a5a;
+  --plate-mid: #2e2e2e;
+  --plate-lo: #161616;
+  --plate-gap: #000000;
+  --lamp: #bdbdb9;
 
-  --goo: blur(2.2px) contrast(16) blur(0.4px);
-  --substrate-op: 0.12;
-  --substrate-blend: screen;
+  --haze-op: 0.12;
   --grain-op: 0.09;
   color-scheme: dark;
-}
-
-:root[data-theme="light"] {
-  --void: #ffffff;
-  --ash-900: #f0f0ee;
-  --ash-800: #e6e6e3;
-  --ash-600: #cfcfcb;
-  --ash-400: #5f5f5c;
-  --bone: #1c1c1c;
-  --text: #2c2c2a;
-  --hypha: #000000;
-  --hypha-dim: #a3a3a0;
-  --focus: #000000;
-  --clearing: rgba(255, 255, 255, 0.88);
-  --flood-ink: #f2f2f2;
-  --rgb: 0, 0, 0;
-  --goo: blur(2.2px) contrast(16) blur(0.4px) invert(1);
-  --substrate-op: 0.08;
-  --substrate-blend: multiply;
-  --grain-op: 0.06;
-  color-scheme: light;
 }

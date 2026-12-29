@@ -1,24 +1,24 @@
-import { GrowthLayers } from '@/components/GrowthLayers';
+import { InkLayers } from '@/components/InkLayers';
 import { Nav } from '@/components/Nav';
 import { Hero } from '@/components/Hero';
-import { Prologue } from '@/components/sections/Prologue';
+import { About } from '@/components/sections/About';
 import { Projects } from '@/components/sections/Projects';
 import { Stack } from '@/components/sections/Stack';
-import { FieldNotes } from '@/components/sections/FieldNotes';
+import { CareerPath } from '@/components/sections/CareerPath';
 import { Contact } from '@/components/sections/Contact';
 import { Footer } from '@/components/Footer';
 
 export default function Home() {
   return (
     <>
-      <GrowthLayers />
+      <InkLayers />
       <Nav />
       <main id="top">
         <Hero />
-        <Prologue />
+        <About />
         <Projects />
         <Stack />
-        <FieldNotes />
+        <CareerPath />
         <Contact />
       </main>
       <Footer />

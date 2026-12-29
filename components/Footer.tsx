@@ -1,7 +1,7 @@
 import { site } from '@/content/site';
 import { Credit } from './Credit';
 
-/** The end: the growth floods the ground white here and fruiting bodies rise through it. */
+/** The end: ink floods up from below here, and pale bursts open inside it. */
 export function Footer() {
   return (
     <footer className="site-footer dormant" id="footer">

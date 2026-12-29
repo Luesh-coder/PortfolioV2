@@ -2,12 +2,12 @@ import { site } from '@/content/site';
 import { Chapter } from '../Chapter';
 import { Credit } from '../Credit';
 
-export function FieldNotes() {
-  const f = site.fieldNotes;
+export function CareerPath() {
+  const c = site.careerPath;
   return (
-    <Chapter id="notes" side="right" label={f.label} title={f.title}>
+    <Chapter id="career-path" side="right" label={c.label} title={c.title}>
       <div>
-        {f.entries.map(e => (
+        {c.entries.map(e => (
           <div className="entry rv" key={e.title}>
             <p className="meta">{e.when}</p>
             <Credit role={e.role} name={e.title} size="md" as="h3" />

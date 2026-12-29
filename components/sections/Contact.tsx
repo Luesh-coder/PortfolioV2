@@ -6,7 +6,7 @@ import { ContactForm } from './ContactForm';
 export function Contact() {
   const c = site.contact;
   return (
-    <Chapter id="epilogue" side="left" label={c.label} title={c.title}>
+    <Chapter id="contact" side="left" label={c.label} title={c.title}>
       <p className="rv">{c.intro}</p>
       <ContactForm />
       <div className="direct rv">

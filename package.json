@@ -2,7 +2,7 @@
   "name": "portfolio-v2",
   "version": "0.1.0",
   "private": true,
-  "description": "Lucio Villena's portfolio: a black-and-white slime-mold growth site modeled on The Last of Us opening titles.",
+  "description": "Lucio Villena's portfolio: black ink fireworks over a pale arena sky, inspired by the arena sequence in Dune: Part Two.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

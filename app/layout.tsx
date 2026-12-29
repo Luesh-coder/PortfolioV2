@@ -40,13 +40,13 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#050505',
-  colorScheme: 'dark light',
+  themeColor: '#cfcfcb',
+  colorScheme: 'light dark',
 };
 
-// Runs before first paint: restore the saved theme, and mark the page for the growth reveal
+// Runs before first paint: restore the saved theme, and mark the page for the ink reveal
 // (skipped with reduced motion, so content simply shows).
-const bootScript = `(function(){var d=document.documentElement;try{if(localStorage.getItem('cordyceps-theme')==='light')d.dataset.theme='light'}catch(e){}if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('growth')})();`;
+const bootScript = `(function(){var d=document.documentElement;try{if(localStorage.getItem('portfolio-theme')==='dark')d.dataset.theme='dark'}catch(e){}if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('inked')})();`;
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (

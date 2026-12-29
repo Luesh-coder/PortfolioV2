@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
 import { site } from '@/content/site';
-import { requestBloom } from '@/lib/growth/bloom-event';
+import { requestBurst } from '@/lib/ink/burst-event';
 import { ArrowIcon } from '../Credit';
 
 // Set NEXT_PUBLIC_WEB3FORMS_KEY in .env.local (see .env.example). Without it the form explains it can't send
@@ -64,14 +64,15 @@ export function ContactForm() {
 
   function fail(why: string, v: Values) { setReason(why); setLast(v); setCopyNote(''); setPhase('failed'); }
 
-  function celebrate(btn: DOMRect) { // a sent message makes the page bloom beside the form
+  function celebrate(btn: DOMRect) { // a sent message sets off a volley beside the form
     const body = formRef.current?.closest('.body')?.getBoundingClientRect();
     if (!body) return;
     const rightRoom = innerWidth - body.right > 120;
     const x = rightRoom ? body.right + Math.min(140, (innerWidth - body.right) / 2) : body.left - 8;
-    const sy = scrollY;
-    requestBloom({ x, y: btn.top + sy, r: innerWidth <= 820 ? 110 : 200, away: rightRoom ? 0 : Math.PI });
-    window.setTimeout(() => requestBloom({ x: x + (rightRoom ? 40 : 0), y: body.top + sy + 30, r: 140 }), 450);
+    const sy = scrollY, big = innerWidth <= 820 ? 96 : 170;
+    requestBurst({ x, y: btn.top + sy - 60, r: big });
+    requestBurst({ x: x + (rightRoom ? 70 : 0), y: body.top + sy + 120, r: big * 0.7, delay: 260 });
+    requestBurst({ x: x - (rightRoom ? 30 : 0), y: body.top + sy + 300, r: big * 0.45, delay: 480 });
   }
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
@@ -97,7 +98,7 @@ export function ContactForm() {
       const data = (await res.json().catch(() => ({}))) as { success?: boolean };
       if (res.ok && data.success) {
         const btn = sendRef.current?.getBoundingClientRect();
-        setSentHeight(formRef.current?.offsetHeight ?? 0); // keep the page height so the growth stays aligned
+        setSentHeight(formRef.current?.offsetHeight ?? 0); // keep the page height so nothing below shifts
         setLast(v);
         setPhase('sent');
         try { localStorage.removeItem(DRAFT_KEY); } catch { /* storage unavailable */ }

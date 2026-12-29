@@ -1,5 +1,5 @@
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; touch-action: pan-y pinch-zoom; } /* a sideways swipe is left to the ink, to spin it */
 body {
   margin: 0;
   background: var(--void);
@@ -15,7 +15,7 @@ a { color: inherit; }
 p { margin: 0; }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
 
-/* ---- credits typography (from the title sequence) ---- */
+/* ---- credits typography ---- */
 .credit { display: flex; flex-direction: column; gap: 3px; }
 .credit-role {
   font-family: var(--font-credit); font-weight: 700; font-size: 11px; line-height: 1.2;
@@ -31,23 +31,47 @@ p { margin: 0; }
 .sm { font-size: 17px; line-height: 1.18; }
 .meta { font-family: var(--font-mono); font-size: 12px; line-height: 18px; letter-spacing: 0.03em; color: var(--ash-400); font-weight: 400; }
 
-/* credits arrive smeared, then bloom: a glow that swells and settles, like light through a lens */
-@keyframes creditIn {
-  0%   { opacity: 0; filter: blur(10px); transform: translateX(-14px); text-shadow: 18px 0 8px rgba(var(--rgb), 0.5), -12px 0 6px rgba(var(--rgb), 0.3); }
-  32%  { opacity: 1; filter: blur(1.5px); text-shadow: 0 0 26px rgba(var(--rgb), 0.7), 0 0 4px rgba(var(--rgb), 0.9); }
-  60%  { text-shadow: 0 0 12px rgba(var(--rgb), 0.25), 0 0 1px rgba(var(--rgb), 0.4); }
-  100% { opacity: 1; filter: blur(0); transform: none; text-shadow: 0 0 0 rgba(var(--rgb), 0); }
+/* type lands like ink: a blot that draws itself in to the letterform (filters are in components/InkLayers.tsx) */
+@keyframes inkIn {
+  0%   { opacity: 0; filter: url(#ink-6); }
+  6%   { opacity: 1; filter: url(#ink-6); }
+  20%  { filter: url(#ink-5); }
+  36%  { filter: url(#ink-4); }
+  54%  { filter: url(#ink-3); }
+  72%  { filter: url(#ink-2); }
+  88%  { filter: url(#ink-1); }
+  100% { opacity: 1; filter: none; }
+}
+/* the same, gentler, for names too small to survive the first steps */
+@keyframes inkInSmall {
+  0%   { opacity: 0; filter: url(#ink-3); }
+  15%  { opacity: 1; filter: url(#ink-3); }
+  45%  { filter: url(#ink-2); }
+  75%  { filter: url(#ink-1); }
+  100% { opacity: 1; filter: none; }
+}
+/* prose and small type come up out of the blur instead */
+@keyframes settle {
+  0%   { opacity: 0; filter: blur(9px); }
+  100% { opacity: 1; filter: blur(0); }
 }
 @keyframes fade { to { opacity: 1; } }
 
-/* reveal: chapters render dormant; .growth is set on <html> before paint (see app/layout.tsx), so without JS
+/* reveal: chapters render dormant; .inked is set on <html> before paint (see app/layout.tsx), so without JS
    or with reduced motion everything simply shows */
-.growth .dormant .rv { opacity: 0; }
+.inked .dormant .rv { opacity: 0; }
+.rv.go { animation: settle 0.9s var(--d, 0s) cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.rv.go.credit { animation: none; }
+.rv.go.credit > .credit-role { animation: settle 0.9s var(--d, 0s) both; }
+.rv.go.credit > .credit-name { animation: inkIn 0.95s var(--d, 0s) both; }
+.rv.go.credit > .credit-name:is(.sm, .md) { animation: inkInSmall 0.7s var(--d, 0s) both; }
 
-/* while the visitor is pressing and dragging to grow cordyceps */
-html.growing, html.growing * { cursor: crosshair !important; user-select: none; -webkit-user-select: none; }
-.rv.go { animation: creditIn 1.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+/* while the visitor is holding a shell under the cursor */
+html.charging, html.charging * { cursor: crosshair !important; user-select: none; -webkit-user-select: none; }
+/* over a turning burst, and while holding one */
+html.grabbable { cursor: grab; }
+html.grabbing, html.grabbing * { cursor: grabbing !important; user-select: none; -webkit-user-select: none; }
 
 @media (prefers-reduced-motion: reduce) {
-  .rv.go { animation: none; }
+  .rv.go, .rv.go > * { animation: none !important; }
 }
